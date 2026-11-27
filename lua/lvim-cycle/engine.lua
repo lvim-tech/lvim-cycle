@@ -135,6 +135,10 @@ end
 ---@param opts? LvimCycleApplyOpts
 ---@return LvimCycleApplyResult|nil  nil when nothing matched or the augend reported no change
 function M.apply_at(buf, row, col, delta, augs, opts)
+    -- a read-only buffer (help, a panel, a nomodifiable file): nothing to change, and nvim_buf_set_text would throw
+    if not vim.bo[buf].modifiable then
+        return nil
+    end
     opts = opts or {}
     local line = (vim.api.nvim_buf_get_lines(buf, row, row + 1, false) or {})[1]
     if not line or line == "" then
@@ -167,6 +171,10 @@ end
 ---@param augs LvimCycleAugend[]
 ---@return nil
 function M.apply(delta, augs)
+    if not vim.bo.modifiable then
+        vim.api.nvim_echo({ { "E21: Cannot make changes, 'modifiable' is off", "ErrorMsg" } }, false, {})
+        return
+    end
     local pos = vim.api.nvim_win_get_cursor(0)
     local res = M.apply_at(vim.api.nvim_get_current_buf(), pos[1] - 1, pos[2] + 1, delta, augs)
     if res then
