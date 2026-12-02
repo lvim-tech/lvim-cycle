@@ -1,6 +1,5 @@
 -- lvim-cycle.config: the LIVE configuration for lvim-cycle. setup() merges the user's opts
--- into THIS table in place (via lvim-utils.utils.merge, or an array-replacing fallback when
--- lvim-utils is absent); every reader does `require("lvim-cycle.config")` and sees the
+-- into THIS table in place (via lvim-utils.utils.merge); every reader does `require("lvim-cycle.config")` and sees the
 -- effective values. Group lists are ARRAYS, so a user-supplied group replaces the default
 -- wholesale — no stale tail entries from an index-merge.
 --

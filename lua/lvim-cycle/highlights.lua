@@ -1,8 +1,7 @@
 -- lvim-cycle.highlights: the flash tint. LvimCycleFlash is a subtle yellow background —
 -- blend(yellow, bg, 0.3) — laid over the changed span for ~120 ms, a confirmation of WHAT
 -- changed. build() reads the LIVE palette on every call; init binds it via
--- lvim-utils.highlight.bind, so it re-derives on ColorScheme / palette sync (a plain
--- IncSearch link is the fallback when lvim-utils is absent — see init.lua).
+-- lvim-utils.highlight.bind, so it re-derives on ColorScheme / palette sync.
 --
 ---@module "lvim-cycle.highlights"
 

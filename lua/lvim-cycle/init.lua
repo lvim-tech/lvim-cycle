@@ -18,9 +18,8 @@ local config = require("lvim-cycle.config")
 local engine = require("lvim-cycle.engine")
 local augends = require("lvim-cycle.augends")
 
--- shared merge (clean array REPLACE) when lvim-utils is installed; the fallback keeps the
--- same semantics so a user group list always replaces the default wholesale.
-local ok_utils, uu = pcall(require, "lvim-utils.utils")
+-- shared merge (clean array REPLACE): a user group list always replaces the default wholesale.
+local uu = require("lvim-utils.utils")
 
 local M = {}
 
@@ -29,23 +28,6 @@ local registered = false
 ---@type 1|-1  DIRECTION stashed by the last normal-mode trigger; the COUNT stays pending on `g@` so `.`/`5.`
 --- pick up the count natively (a new count before `.` REPLACES the original, per `:h .`).
 local pending_dir = 1
-
---- Array-replacing deep merge (mirrors lvim-utils.utils.merge) for a standalone install:
---- list values REPLACE — a user group list is the list, not an index-merge with stale
---- default entries left in the tail.
----@param target table
----@param opts? table
----@return table target
-local function merge(target, opts)
-    for k, v in pairs(opts or {}) do
-        if type(v) == "table" and type(target[k]) == "table" and not vim.islist(v) then
-            merge(target[k], v)
-        else
-            target[k] = v
-        end
-    end
-    return target
-end
 
 --- Validate the INCOMING group specs; error() with ALL problems at once, each pin-pointed
 --- to groups.<name>[<index>], so a broken custom augend fails loudly at setup, not
@@ -73,15 +55,10 @@ local function validate_groups(groups)
 end
 
 --- Self-theme the flash from the lvim-utils palette (re-derived on ColorScheme / palette
---- sync); a plain IncSearch link keeps the flash visible without lvim-utils.
+--- sync).
 ---@return nil
 local function set_highlights()
-    local ok_hl, hl = pcall(require, "lvim-utils.highlight")
-    if ok_hl and type(hl.bind) == "function" then
-        hl.bind(require("lvim-cycle.highlights").build)
-    else
-        vim.api.nvim_set_hl(0, "LvimCycleFlash", { link = "IncSearch", default = true })
-    end
+    require("lvim-utils.highlight").bind(require("lvim-cycle.highlights").build)
 end
 
 --- The operatorfunc target: applies the stashed delta at the cursor. Public only because
@@ -165,11 +142,7 @@ function M.setup(opts)
     if type(opts.groups) == "table" then
         validate_groups(opts.groups)
     end
-    if ok_utils then
-        uu.merge(config, opts)
-    else
-        merge(config, opts)
-    end
+    uu.merge(config, opts)
     if registered then
         return
     end
