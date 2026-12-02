@@ -31,6 +31,17 @@ plumbing.
 
 ==============================================================================
 2. SETUP                                        *lvim-cycle-setup*
+
+Requirements: Neovim >= 0.12 and lvim-utils. Install with lvim-installer or
+natively: >lua
+  vim.pack.add({
+      { src = "https://github.com/lvim-tech/lvim-utils" },
+      { src = "https://github.com/lvim-tech/lvim-cycle" },
+  })
+<
+lvim-pack reads `lua/lvim-cycle/pack.lua` and installs the required plugins by itself;
+other plugin managers do not, so list them.
+
 >lua
   require("lvim-cycle").setup({
       map_default_keys = true, -- <C-a>/<C-x>, g<C-a>/g<C-x> (visual)
@@ -136,8 +147,7 @@ Example per-filetype groups: >lua
                                                 *hl-LvimCycleFlash*
   LvimCycleFlash    The changed-span tint (~120 ms). Self-themed from the
                     lvim-utils palette (blend(yellow, bg, 0.3)), re-derived
-                    on colorscheme change; links to IncSearch when
-                    lvim-utils is absent.
+                    on colorscheme change.
 
 Health check: run `:checkhealth lvim-cycle` for group-spec validation,
 shadowed default keys, the lvim-utils dependency state and the flash group.

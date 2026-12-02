@@ -21,7 +21,7 @@ The engine never matches **backwards**: like native `<C-a>`, only a value under 
 
 ## Installation
 
-Requires Neovim >= 0.12. [lvim-utils](https://github.com/lvim-tech/lvim-utils) is an optional dependency (palette-derived flash color and the shared config merge); without it lvim-cycle falls back to an `IncSearch` link and a bundled merge.
+Requires Neovim >= 0.12 and [lvim-utils](https://github.com/lvim-tech/lvim-utils) (palette-derived flash color and the shared config merge).
 
 ### lvim-installer (recommended)
 
@@ -34,6 +34,8 @@ Install and manage it from the LVIM package manager — open the **Plugins** tab
 lvim-installer installs plugins through Neovim's built-in `vim.pack`, so no external plugin manager is needed.
 
 ### Native (vim.pack)
+
+lvim-pack reads `lua/lvim-cycle/pack.lua` and installs the required plugins by itself; other plugin managers do not, so list them.
 
 ```lua
 vim.pack.add({
@@ -176,7 +178,7 @@ vim.keymap.set("x", "g-", "<Plug>(lvim-cycle-decrement-sequential)")
 
 | Group            | Description                                                                     |
 | ---------------- | ------------------------------------------------------------------------------- |
-| `LvimCycleFlash` | The changed-span tint (~120 ms). Self-themed: `blend(yellow, bg, 0.3)` from the lvim-utils palette, re-derived on colorscheme change; links to `IncSearch` without lvim-utils |
+| `LvimCycleFlash` | The changed-span tint (~120 ms). Self-themed: `blend(yellow, bg, 0.3)` from the lvim-utils palette, re-derived on colorscheme change |
 
 ## Health
 

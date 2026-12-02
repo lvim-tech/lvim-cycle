@@ -2,8 +2,8 @@
 -- Diagnoses what makes a <C-a> replacement misbehave invisibly: an invalid group spec
 -- (skipped silently at runtime once setup() is past — reported precisely here, per
 -- groups.<name>[<index>]), default keys that did not land because another plugin mapped
--- <C-a>/<C-x> over them later, and the lvim-utils dependency state (palette-derived flash
--- + array-replace merge, both with fallbacks). Read-only reporting — never mutates
+-- <C-a>/<C-x> over them later, and the required lvim-utils (palette-derived flash
+-- + array-replace merge). Read-only reporting — never mutates
 -- config or state.
 --
 ---@module "lvim-cycle.health"
@@ -84,7 +84,7 @@ function M.check()
     if ok_utils and ok_hl and type(hl.bind) == "function" then
         health.ok("lvim-utils found (palette flash + array-replace merge)")
     else
-        health.warn("lvim-utils not found — flash links to IncSearch, merge falls back to the bundled one")
+        health.error("lvim-utils not found — required: palette flash + array-replace merge")
     end
 
     check_groups(health)
