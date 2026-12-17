@@ -21,7 +21,7 @@ The engine never matches **backwards**: like native `<C-a>`, only a value under 
 
 ## Installation
 
-Requires Neovim >= 0.12 and [lvim-utils](https://github.com/lvim-tech/lvim-utils) (palette-derived flash color and the shared config merge).
+Requires Neovim >= 0.13 and [lvim-utils](https://github.com/lvim-tech/lvim-utils) (palette-derived flash color and the shared config merge).
 
 ### lvim-installer (recommended)
 

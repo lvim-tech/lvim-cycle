@@ -32,7 +32,7 @@ plumbing.
 ==============================================================================
 2. SETUP                                        *lvim-cycle-setup*
 
-Requirements: Neovim >= 0.12 and lvim-utils. Install with lvim-installer or
+Requirements: Neovim >= 0.13 and lvim-utils. Install with lvim-installer or
 natively: >lua
   vim.pack.add({
       { src = "https://github.com/lvim-tech/lvim-utils" },
